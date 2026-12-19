@@ -1,0 +1,56 @@
+ElectroZen Enclosure - 3D Printing Recommendations (EZ_print_notes.txt)
+=======================================================================
+
+1. FILES TO SEND TO THE PRINTER
+-------------------------------
+- EZ_base.stl  (Base housing: floor flat on build plate Z = 0, opening upward)
+- EZ_top.stl   (Top lid: outer face down at Z = 0, underside ribs/lips upright)
+  * Both STLs are binary format, units in millimetres, origin at bottom-left (0, 0, 0),
+    single closed watertight solids (0 open edges, 0 non-manifold edges).
+
+2. RECOMMENDED MATERIAL
+-----------------------
+- Preferred: PETG (better toughness, heat resistance, and flex for friction-fit lips
+  and PCB hold-down ribs than PLA).
+- Alternative: PLA+ (acceptable for indoor prototyping, slightly stiffer fit).
+- Nozzle: 0.4 mm brass/hardened.
+- Bed temp: 75-80 C (PETG) / 60 C (PLA+).
+- Nozzle temp: 235-245 C (PETG) / 205-215 C (PLA+).
+
+3. SLICER SETTINGS
+------------------
+- Layer height: 0.20 mm (0.16 mm optional for smoother curved recesses)
+- Perimeters / Walls: 3 walls (1.2 mm wall perimeter; prints 1.5 mm and 2.0 mm walls solid)
+- Top / Bottom solid layers: 5 top, 5 bottom (1.0 mm minimum solid skin under 1 mm recesses)
+- Infill: 15-20% Gyroid or Grid
+- Seam position: Aligned (back corner)
+- Elephant foot compensation: 0.15-0.20 mm (keeps 0.20 mm lid-to-base mating clearance crisp)
+
+4. SUPPORTS & BED ADHESION
+--------------------------
+- EZ_base.stl:
+  * Supports: NOT required. The 16 x 5 mm rectangular U3 side port and 10 mm circular
+    short-end hole bridge cleanly at 0.20 mm layer height.
+  * Brim: Optional (4 mm outer brim if printing PETG on a smooth PEI sheet).
+- EZ_top.stl:
+  * Supports / Raft: REQUIRED under the outer face (touching buildplate) OR enable a
+    2-layer raft because the "ElectroZen" lettering is embossed +0.50 mm proud on the
+    outer top face (so the text touches Z = 0 while the main top face sits at Z = 0.50 mm).
+  * Note: The 1.0 mm recessed LED ring seat (OD 70.4 / ID 49.6 mm) and 20.4 x 25.4 mm
+    display seat are recessed into the face-down side; light tree/touching-buildplate
+    supports will keep their 1.0 mm steps crisp.
+
+5. ESTIMATED FILAMENT & PRINT TIME (0.20 mm layers, 3 walls, 15-20% infill, PETG)
+---------------------------------------------------------------------------------
+- EZ_base.stl (28.73 cm^3 solid):  ~32 g PETG (~10.7 m of 1.75 mm)  |  ~1h 35m - 2h 00m
+- EZ_top.stl  (15.56 cm^3 solid):  ~18 g PETG (~6.0 m of 1.75 mm)   |  ~0h 55m - 1h 15m
+- Total (both parts):              ~50 g PETG (~16.7 m of 1.75 mm)  |  ~2h 30m - 3h 15m
+
+6. PRE-PRINT VERIFICATION NOTES (NO GEOMETRY MODIFIED)
+------------------------------------------------------
+- Closed total height is 22.00 mm (20.00 mm base + 2.00 mm lid; 22.50 mm including
+  +0.50 mm embossed ElectroZen text), rather than 20.00 mm total.
+- Minimum wall thickness under the 1.0 mm LED ring and display recesses is 1.00 mm
+  (vs 1.2 mm target); side walls are 1.5 mm (U3 side) and 2.0 mm (other 3 sides).
+- Lid retention uses friction-fit alignment lips (0.20 mm clearance) rather than snap
+  hooks and windows.

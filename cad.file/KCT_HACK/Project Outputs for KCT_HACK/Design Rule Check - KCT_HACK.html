@@ -1,0 +1,509 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD24\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">17-12-2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">14:29:28</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc" class="file"><acronym title="D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc">D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">59</td></tr>
+</table>
+</td>
+</table><a name="ID01BO0G3DFLNBLVO3DTZ1GDTMKEJHBCMELMJJDDV3GDIOU54RL5E"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOM43P2LW43ILKS0CJCZYE11QSG4TTIQITC05VXOZC1TDUZ2LWFFP">Clearance Constraint (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJTV4BKPRB40LBXOZS5RR5TZVWKRXSIIVZPGRHLGOE35OADTRD2PP">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDV1KFP4RDWLX1ISVNVLPU1YKX1K1RRPYX5MOI0KM0JZ3XT22ZGS0K">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDILBHIOZPIFIJLIAJA0X3ARNW2BSJ1TP0LKFCOLGS1HWHI3B3MAXM">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSZ4VHA3ETSC3FCF2PIQFZLON0IWQDUXQUEKFXYBYAVNUM5ZZRHEL">Width Constraint (Min=0.254mm) (Max=25.4mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFNHGK0X3IAVNMN0QL304I0SDTMXDVML2IZK42FIUZVEVRZI2BA5F">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDEVQQF1L2VMH0J552KIZKT5ZAUKMGQC2D4HDSLEDSPGTRNUUYYVZP">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4GKYHMHGNVHWGNMYBHDTEDK34HFRXRAFONNM11MY541ZAWATUOLD">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHTS5XBVYFZOMKEFPBLVNRDDJWIUJDYVGNT0IJ2NN5BM1CMA1REZO">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDC0DLTEHSIKTVSRD22JJDHAZMZLSPVPFJQXOQE3DT0ZYV0NC5DK">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">57</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKRI4BRQQGMG0CVFGHT3DF5LZHEXCTVYSRFKKGKLIHMCV0HYD1YSF">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXIQUAUM4K1PVCQK0EIXFT0FCQPVCKXKPM514URBH2GB45ZG1E45N">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHO4MGLM4AZNJIDEPQMDUC54HEJNI11OSEQ1VQ2IIOA5LH5OKSP3O">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">59</td>
+</tr>
+</table><br><a name="IDEVQQF1L2VMH0J552KIZKT5ZAUKMGQC2D4HDSLEDSPGTRNUUYYVZP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4499.375mil|Location2.X=4626.609mil|Location1.Y=1998.351mil|Location2.Y=2125.586mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4499.375mil|Location2.X=4626.609mil|Location1.Y=1998.351mil|Location2.Y=2125.586mil|Absolute=True">Hole Size Constraint: (3.2mm &gt; 2.54mm) Pad U2-(115.9mm,52.374mm) on Multi-Layer Actual Hole Size = 3.2mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4499.375mil|Location2.X=4626.609mil|Location1.Y=2632.997mil|Location2.Y=2760.231mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4499.375mil|Location2.X=4626.609mil|Location1.Y=2632.997mil|Location2.Y=2760.231mil|Absolute=True">Hole Size Constraint: (3.2mm &gt; 2.54mm) Pad U2-(115.9mm,68.494mm) on Multi-Layer Actual Hole Size = 3.2mm</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDC0DLTEHSIKTVSRD22JJDHAZMZLSPVPFJQXOQE3DT0ZYV0NC5DK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4158.078mil|Location2.X=4171.693mil|Location1.Y=1564.167mil|Location2.Y=1575.417mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4158.078mil|Location2.X=4171.693mil|Location1.Y=1564.167mil|Location2.Y=1575.417mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.254mm) Between Arc (105.918mm,40.386mm) on Top Overlay And Pad 5V-1(105.918mm,40.386mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1274.167mil|Location2.Y=1285.417mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1274.167mil|Location2.Y=1285.417mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.254mm) Between Arc (38.1mm,33.02mm) on Top Overlay And Pad CURR-1(38.1mm,33.02mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1404.167mil|Location2.Y=1415.417mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1404.167mil|Location2.Y=1415.417mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.254mm) Between Arc (38.1mm,36.322mm) on Top Overlay And Pad CURR3-1(38.1mm,36.322mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1514.167mil|Location2.Y=1525.417mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1514.167mil|Location2.Y=1525.417mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.254mm) Between Arc (38.1mm,39.116mm) on Top Overlay And Pad CURR2-1(38.1mm,39.116mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1629.167mil|Location2.Y=1640.417mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1488.078mil|Location2.X=1501.693mil|Location1.Y=1629.167mil|Location2.Y=1640.417mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.254mm) Between Arc (38.1mm,42.037mm) on Top Overlay And Pad CURR1-1(38.1mm,42.037mm) on Top Layer [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2403.509mil|Location2.Y=2414.759mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2403.509mil|Location2.Y=2414.759mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R1-1(43.434mm,61.642mm) on Top Layer And Track (42.654mm,58.812mm)(42.654mm,62.212mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1678.784mil|Location2.X=1690.034mil|Location1.Y=2440.517mil|Location2.Y=2451.767mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1678.784mil|Location2.X=1690.034mil|Location1.Y=2440.517mil|Location2.Y=2451.767mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.254mm) Between Pad R1-1(43.434mm,61.642mm) on Top Layer And Track (42.654mm,62.212mm)(44.214mm,62.212mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2403.509mil|Location2.Y=2414.759mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2403.509mil|Location2.Y=2414.759mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R1-1(43.434mm,61.642mm) on Top Layer And Track (44.214mm,58.812mm)(44.214mm,62.212mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2314.926mil|Location2.Y=2326.176mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2314.926mil|Location2.Y=2326.176mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R1-2(43.434mm,59.392mm) on Top Layer And Track (42.654mm,58.812mm)(42.654mm,62.212mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1729.966mil|Location2.X=1741.216mil|Location1.Y=2313.155mil|Location2.Y=2324.405mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1729.966mil|Location2.X=1741.216mil|Location1.Y=2313.155mil|Location2.Y=2324.405mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R1-2(43.434mm,59.392mm) on Top Layer And Track (42.654mm,58.812mm)(44.214mm,58.812mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2314.926mil|Location2.Y=2326.176mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2314.926mil|Location2.Y=2326.176mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R1-2(43.434mm,59.392mm) on Top Layer And Track (44.214mm,58.812mm)(44.214mm,62.212mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2098.391mil|Location2.Y=2109.641mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2098.391mil|Location2.Y=2109.641mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R2-1(43.434mm,53.892mm) on Top Layer And Track (42.654mm,51.062mm)(42.654mm,54.462mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1678.784mil|Location2.X=1690.034mil|Location1.Y=2135.399mil|Location2.Y=2146.649mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1678.784mil|Location2.X=1690.034mil|Location1.Y=2135.399mil|Location2.Y=2146.649mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.254mm) Between Pad R2-1(43.434mm,53.892mm) on Top Layer And Track (42.654mm,54.462mm)(44.214mm,54.462mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2098.391mil|Location2.Y=2109.641mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2098.391mil|Location2.Y=2109.641mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R2-1(43.434mm,53.892mm) on Top Layer And Track (44.214mm,51.062mm)(44.214mm,54.462mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2009.808mil|Location2.Y=2021.058mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1677.013mil|Location2.X=1688.263mil|Location1.Y=2009.808mil|Location2.Y=2021.058mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R2-2(43.434mm,51.642mm) on Top Layer And Track (42.654mm,51.062mm)(42.654mm,54.462mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1729.966mil|Location2.X=1741.216mil|Location1.Y=2008.036mil|Location2.Y=2019.286mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1729.966mil|Location2.X=1741.216mil|Location1.Y=2008.036mil|Location2.Y=2019.286mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R2-2(43.434mm,51.642mm) on Top Layer And Track (42.654mm,51.062mm)(44.214mm,51.062mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2009.808mil|Location2.Y=2021.058mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1731.737mil|Location2.X=1742.987mil|Location1.Y=2009.808mil|Location2.Y=2021.058mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R2-2(43.434mm,51.642mm) on Top Layer And Track (44.214mm,51.062mm)(44.214mm,54.462mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4570.862mil|Location2.X=4582.112mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4570.862mil|Location2.X=4582.112mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R3-1(117.348mm,45.386mm) on Multi-Layer And Track (116.078mm,36.496mm)(116.078mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4614.375mil|Location2.X=4625.625mil|Location1.Y=1824.738mil|Location2.Y=1835.988mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4614.375mil|Location2.X=4625.625mil|Location1.Y=1824.738mil|Location2.Y=1835.988mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R3-1(117.348mm,45.386mm) on Multi-Layer And Track (116.078mm,46.656mm)(118.618mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4657.888mil|Location2.X=4669.138mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4657.888mil|Location2.X=4669.138mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R3-1(117.348mm,45.386mm) on Multi-Layer And Track (118.618mm,36.496mm)(118.618mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4570.862mil|Location2.X=4582.112mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4570.862mil|Location2.X=4582.112mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R3-2(117.348mm,37.766mm) on Multi-Layer And Track (116.078mm,36.496mm)(116.078mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4614.375mil|Location2.X=4625.625mil|Location1.Y=1437.712mil|Location2.Y=1448.962mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4614.375mil|Location2.X=4625.625mil|Location1.Y=1437.712mil|Location2.Y=1448.962mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R3-2(117.348mm,37.766mm) on Multi-Layer And Track (116.078mm,36.496mm)(118.618mm,36.496mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4657.888mil|Location2.X=4669.138mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4657.888mil|Location2.X=4669.138mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R3-2(117.348mm,37.766mm) on Multi-Layer And Track (118.618mm,36.496mm)(118.618mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4390.862mil|Location2.X=4402.112mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4390.862mil|Location2.X=4402.112mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R4-1(112.776mm,37.766mm) on Multi-Layer And Track (111.506mm,36.496mm)(111.506mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4434.375mil|Location2.X=4445.625mil|Location1.Y=1437.712mil|Location2.Y=1448.962mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4434.375mil|Location2.X=4445.625mil|Location1.Y=1437.712mil|Location2.Y=1448.962mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R4-1(112.776mm,37.766mm) on Multi-Layer And Track (111.506mm,36.496mm)(114.046mm,36.496mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4477.888mil|Location2.X=4489.138mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4477.888mil|Location2.X=4489.138mil|Location1.Y=1481.225mil|Location2.Y=1492.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R4-1(112.776mm,37.766mm) on Multi-Layer And Track (114.046mm,36.496mm)(114.046mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4390.862mil|Location2.X=4402.112mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4390.862mil|Location2.X=4402.112mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R4-2(112.776mm,45.386mm) on Multi-Layer And Track (111.506mm,36.496mm)(111.506mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4434.375mil|Location2.X=4445.625mil|Location1.Y=1824.738mil|Location2.Y=1835.988mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4434.375mil|Location2.X=4445.625mil|Location1.Y=1824.738mil|Location2.Y=1835.988mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R4-2(112.776mm,45.386mm) on Multi-Layer And Track (111.506mm,46.656mm)(114.046mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4477.888mil|Location2.X=4489.138mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4477.888mil|Location2.X=4489.138mil|Location1.Y=1781.225mil|Location2.Y=1792.475mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.21mm &lt; 0.254mm) Between Pad R4-2(112.776mm,45.386mm) on Multi-Layer And Track (114.046mm,36.496mm)(114.046mm,46.656mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.21mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4250.674mil|Location2.X=4261.924mil|Location1.Y=1753.863mil|Location2.Y=1765.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4250.674mil|Location2.X=4261.924mil|Location1.Y=1753.863mil|Location2.Y=1765.113mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R5-1(107.66mm,45.386mm) on Top Layer And Track (104.83mm,44.606mm)(108.23mm,44.606mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4215.241mil|Location2.X=4226.491mil|Location1.Y=1808.588mil|Location2.Y=1819.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4215.241mil|Location2.X=4226.491mil|Location1.Y=1808.588mil|Location2.Y=1819.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R5-1(107.66mm,45.386mm) on Top Layer And Track (104.83mm,46.166mm)(108.23mm,46.166mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4252.249mil|Location2.X=4263.499mil|Location1.Y=1755.635mil|Location2.Y=1766.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4252.249mil|Location2.X=4263.499mil|Location1.Y=1755.635mil|Location2.Y=1766.885mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.254mm) Between Pad R5-1(107.66mm,45.386mm) on Top Layer And Track (108.23mm,44.606mm)(108.23mm,46.166mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4124.887mil|Location2.X=4136.137mil|Location1.Y=1755.635mil|Location2.Y=1766.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4124.887mil|Location2.X=4136.137mil|Location1.Y=1755.635mil|Location2.Y=1766.885mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R5-2(105.41mm,45.386mm) on Top Layer And Track (104.83mm,44.606mm)(104.83mm,46.166mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4162.092mil|Location2.X=4173.342mil|Location1.Y=1753.863mil|Location2.Y=1765.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4162.092mil|Location2.X=4173.342mil|Location1.Y=1753.863mil|Location2.Y=1765.113mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R5-2(105.41mm,45.386mm) on Top Layer And Track (104.83mm,44.606mm)(108.23mm,44.606mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4126.658mil|Location2.X=4137.908mil|Location1.Y=1808.588mil|Location2.Y=1819.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4126.658mil|Location2.X=4137.908mil|Location1.Y=1808.588mil|Location2.Y=1819.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R5-2(105.41mm,45.386mm) on Top Layer And Track (104.83mm,46.166mm)(108.23mm,46.166mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1565.084mil|Location2.X=1576.334mil|Location1.Y=1268.784mil|Location2.Y=1280.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1565.084mil|Location2.X=1576.334mil|Location1.Y=1268.784mil|Location2.Y=1280.034mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.254mm) Between Pad R6-1(40.386mm,33.02mm) on Top Layer And Track (39.816mm,32.24mm)(39.816mm,33.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1602.091mil|Location2.X=1613.341mil|Location1.Y=1267.013mil|Location2.Y=1278.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1602.091mil|Location2.X=1613.341mil|Location1.Y=1267.013mil|Location2.Y=1278.263mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R6-1(40.386mm,33.02mm) on Top Layer And Track (39.816mm,32.24mm)(43.216mm,32.24mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1566.659mil|Location2.X=1577.909mil|Location1.Y=1321.737mil|Location2.Y=1332.987mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1566.659mil|Location2.X=1577.909mil|Location1.Y=1321.737mil|Location2.Y=1332.987mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R6-1(40.386mm,33.02mm) on Top Layer And Track (39.816mm,33.8mm)(43.216mm,33.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1690.674mil|Location2.X=1701.924mil|Location1.Y=1267.013mil|Location2.Y=1278.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1690.674mil|Location2.X=1701.924mil|Location1.Y=1267.013mil|Location2.Y=1278.263mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R6-2(42.636mm,33.02mm) on Top Layer And Track (39.816mm,32.24mm)(43.216mm,32.24mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1655.241mil|Location2.X=1666.491mil|Location1.Y=1321.737mil|Location2.Y=1332.987mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1655.241mil|Location2.X=1666.491mil|Location1.Y=1321.737mil|Location2.Y=1332.987mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R6-2(42.636mm,33.02mm) on Top Layer And Track (39.816mm,33.8mm)(43.216mm,33.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1692.446mil|Location2.X=1703.696mil|Location1.Y=1268.784mil|Location2.Y=1280.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1692.446mil|Location2.X=1703.696mil|Location1.Y=1268.784mil|Location2.Y=1280.034mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R6-2(42.636mm,33.02mm) on Top Layer And Track (43.216mm,32.24mm)(43.216mm,33.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1717.013mil|Location2.X=1728.263mil|Location1.Y=1276.659mil|Location2.Y=1287.909mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1717.013mil|Location2.X=1728.263mil|Location1.Y=1276.659mil|Location2.Y=1287.909mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R7-1(44.45mm,33.02mm) on Top Layer And Track (43.67mm,32.45mm)(43.67mm,35.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1769.966mil|Location2.X=1781.216mil|Location1.Y=1275.084mil|Location2.Y=1286.334mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1769.966mil|Location2.X=1781.216mil|Location1.Y=1275.084mil|Location2.Y=1286.334mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.254mm) Between Pad R7-1(44.45mm,33.02mm) on Top Layer And Track (43.67mm,32.45mm)(45.23mm,32.45mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1771.737mil|Location2.X=1782.987mil|Location1.Y=1276.659mil|Location2.Y=1287.909mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1771.737mil|Location2.X=1782.987mil|Location1.Y=1276.659mil|Location2.Y=1287.909mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R7-1(44.45mm,33.02mm) on Top Layer And Track (45.23mm,32.45mm)(45.23mm,35.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1717.013mil|Location2.X=1728.263mil|Location1.Y=1365.241mil|Location2.Y=1376.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1717.013mil|Location2.X=1728.263mil|Location1.Y=1365.241mil|Location2.Y=1376.491mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R7-2(44.45mm,35.27mm) on Top Layer And Track (43.67mm,32.45mm)(43.67mm,35.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1718.784mil|Location2.X=1730.034mil|Location1.Y=1402.446mil|Location2.Y=1413.696mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1718.784mil|Location2.X=1730.034mil|Location1.Y=1402.446mil|Location2.Y=1413.696mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R7-2(44.45mm,35.27mm) on Top Layer And Track (43.67mm,35.85mm)(45.23mm,35.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1771.737mil|Location2.X=1782.987mil|Location1.Y=1365.241mil|Location2.Y=1376.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1771.737mil|Location2.X=1782.987mil|Location1.Y=1365.241mil|Location2.Y=1376.491mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.09mm &lt; 0.254mm) Between Pad R7-2(44.45mm,35.27mm) on Top Layer And Track (45.23mm,32.45mm)(45.23mm,35.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2723.114mil|Location2.Y=2730.78mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2723.114mil|Location2.Y=2730.78mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-13(72.898mm,70.104mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2623.114mil|Location2.Y=2630.78mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2623.114mil|Location2.Y=2630.78mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-14(72.898mm,67.564mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2523.114mil|Location2.Y=2530.78mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2523.114mil|Location2.Y=2530.78mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-15(72.898mm,65.024mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2423.114mil|Location2.Y=2430.78mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2423.114mil|Location2.Y=2430.78mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-16(72.898mm,62.484mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2323.114mil|Location2.Y=2330.78mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2323.114mil|Location2.Y=2330.78mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-17(72.898mm,59.944mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2223.114mil|Location2.Y=2230.78mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2223.114mil|Location2.Y=2230.78mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-18(72.898mm,57.404mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2123.114mil|Location2.Y=2130.78mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2123.114mil|Location2.Y=2130.78mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-19(72.898mm,54.864mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2024.434mil|Location2.Y=2032.101mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2024.434mil|Location2.Y=2032.101mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-20(72.898mm,52.324mm) on Multi-Layer And Track (73.031mm,51.518mm)(101.051mm,51.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2024.434mil|Location2.Y=2032.101mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2871.403mil|Location2.X=2879.07mil|Location1.Y=2024.434mil|Location2.Y=2032.101mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-20(72.898mm,52.324mm) on Multi-Layer And Track (73.031mm,51.518mm)(73.031mm,79.038mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3667.348mil|Location2.X=3675.014mil|Location1.Y=2024.434mil|Location2.Y=2032.101mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\WORK\GURU\KCT_HACK\20261216\KCT_HACK\KCT_HACK\KCT_HACK.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3667.348mil|Location2.X=3675.014mil|Location1.Y=2024.434mil|Location2.Y=2032.101mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U1-9(93.248mm,52.374mm) on Multi-Layer And Track (73.031mm,51.518mm)(101.051mm,51.518mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

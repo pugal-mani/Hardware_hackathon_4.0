@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "execution_mode": "autodesk_fusion_mcp",
+  "part_number": "KCT_HACK_Enclosure_With_PCB",
+  "revision": "A",
+  "plm_target": "neutral_step_release",
+  "step_path": "D:\\WORK\\GURU\\KCT_HACK\\20261216\\KCT_HACK\\KCT_HACK\\Project Outputs for KCT_HACK\\Enclosure\\KCT_HACK_Enclosure_With_PCB_RevA.step",
+  "step_size_bytes": 331011,
+  "sha256": "96f5c5eb78181dd414f47420e339f4265afb377c31f91006bf2481da42d6a13d",
+  "transfer_mode": "local_in_place",
+  "parameters": {
+    "LENGTH_MM": 110.0,
+    "WIDTH_MM": 76.0,
+    "THICKNESS_MM": 10.0,
+    "BOSS_OD_MM": 44.0,
+    "BOSS_HEIGHT_MM": 22.0,
+    "BORE_ID_MM": 20.0,
+    "HOLE_DIA_MM": 6.6,
+    "SPAN_X_MM": 84.0,
+    "SPAN_Y_MM": 50.0
+  },
+  "artifacts": [
+    {
+      "name": "KCT_HACK_Enclosure_With_PCB_RevA.step",
+      "path": "D:\\WORK\\GURU\\KCT_HACK\\20261216\\KCT_HACK\\KCT_HACK\\Project Outputs for KCT_HACK\\Enclosure\\KCT_HACK_Enclosure_With_PCB_RevA.step",
+      "size_bytes": 331011,
+      "sha256": "96f5c5eb78181dd414f47420e339f4265afb377c31f91006bf2481da42d6a13d"
+    }
+  ]
+}

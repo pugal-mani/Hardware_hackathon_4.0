@@ -1,0 +1,153 @@
+Added Component: Designator=5V(TP SMD 1mm)
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Op.Temperature"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=CURR1(TP SMD 1mm)
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Op.Temperature"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=CURR2(TP SMD 1mm)
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Op.Temperature"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=CURR(TP SMD 1mm)
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Op.Temperature"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=J1(TerminalBlock_2Pin_P5.00mm_THT)
+Add component (AddParameter): Name = "Link"; Value = "https://robu.in/product/wafer-ha254z-4a-hanbo-1x4p-4p-1-2-54mm-4-25%e2%84%8385%e2%84%83-3a-direct-insert-pluginp2-5mm-wire-to-board-connector-rohs/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "HANBO"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2.54mm TH"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WAFER-HA254Z-4A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4 Pin"; VariantName = "[No Variations]"
+Added Component: Designator=J2(TerminalBlock_2Pin_P5.00mm_THT)
+Add component (AddParameter): Name = "Link"; Value = "https://robu.in/product/wafer-ha254z-4a-hanbo-1x4p-4p-1-2-54mm-4-25%e2%84%8385%e2%84%83-3a-direct-insert-pluginp2-5mm-wire-to-board-connector-rohs/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "HANBO"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2.54mm TH"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WAFER-HA254Z-4A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4 Pin"; VariantName = "[No Variations]"
+Added Component: Designator=J3(TerminalBlock_2Pin_P5.00mm_THT)
+Add component (AddParameter): Name = "Link"; Value = "https://robu.in/product/wafer-ha254z-4a-hanbo-1x4p-4p-1-2-54mm-4-25%e2%84%8385%e2%84%83-3a-direct-insert-pluginp2-5mm-wire-to-board-connector-rohs/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "HANBO"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "2.54mm TH"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WAFER-HA254Z-4A"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "4 Pin"; VariantName = "[No Variations]"
+Added Component: Designator=R1(0805 Cap)
+Add component (AddParameter): Name = "Link"; Value = "https://comkeyindia.com/products/wr06x1002ftl-fGv8FW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "WALSIN"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "0603"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WR06X1002FTL"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "0.15"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Added Component: Designator=R2(0805 Cap)
+Add component (AddParameter): Name = "Link"; Value = "https://comkeyindia.com/products/wr06x1002ftl-fGv8FW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "WALSIN"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "0603"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WR06X1002FTL"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "0.15"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Added Component: Designator=R3(R_Axial_0.25W_P7.62mm_D1.0mm)
+Add component (AddParameter): Name = "Link"; Value = "https://comkeyindia.com/products/wr06x1002ftl-fGv8FW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "WALSIN"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "0603"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WR06X1002FTL"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "0.15"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Added Component: Designator=R4(R_Axial_0.25W_P7.62mm_D1.0mm)
+Add component (AddParameter): Name = "Link"; Value = "https://comkeyindia.com/products/wr06x1002ftl-fGv8FW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "WALSIN"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "0603"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WR06X1002FTL"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "0.15"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Added Component: Designator=R5(0805 Cap)
+Add component (AddParameter): Name = "Link"; Value = "https://comkeyindia.com/products/wr06x1002ftl-fGv8FW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "WALSIN"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "0603"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WR06X1002FTL"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "0.15"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Added Component: Designator=R6(0805 Cap)
+Add component (AddParameter): Name = "Link"; Value = "https://comkeyindia.com/products/wr06x1002ftl-fGv8FW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "WALSIN"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "0603"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WR06X1002FTL"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "0.15"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Added Component: Designator=R7(0805 Cap)
+Add component (AddParameter): Name = "Link"; Value = "https://comkeyindia.com/products/wr06x1002ftl-fGv8FW"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "WALSIN"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Other"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "0603"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Part No"; Value = "WR06X1002FTL"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Price"; Value = "0.15"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "10K"; VariantName = "[No Variations]"
+Add Component: Footprint Not Found GLYPH-C6
+Added Component: Designator=U2(mpu_6050)
+Add Component: Footprint Not Found gmod-relay_1ch
+Added Pin To Net: NetName=3V3 Pin=J2-1
+Added Pin To Net: NetName=3V3 Pin=R3-2
+Added Pin To Net: NetName=3V3 Pin=R4-2
+Added Net: Name=3V3
+Added Pin To Net: NetName=12V Pin=J1-1
+Added Pin To Net: NetName=12V Pin=R1-1
+Added Net: Name=12V
+Added Pin To Net: NetName=GND Pin=CURR2-1
+Added Pin To Net: NetName=GND Pin=J1-2
+Added Pin To Net: NetName=GND Pin=J2-2
+Added Pin To Net: NetName=GND Pin=J3-3
+Added Pin To Net: NetName=GND Pin=R2-2
+Added Pin To Net: NetName=GND Pin=R7-2
+Added Net: Name=GND
+Added Pin To Net: NetName=Net5V_1 Pin=5V-1
+Added Pin To Net: NetName=Net5V_1 Pin=CURR1-1
+Added Pin To Net: NetName=Net5V_1 Pin=J3-2
+Added Net: Name=Net5V_1
+Added Pin To Net: NetName=NetCURR_1 Pin=CURR-1
+Added Pin To Net: NetName=NetCURR_1 Pin=R6-1
+Added Net: Name=NetCURR_1
+Added Net: Name=NetDISP1_3
+Added Net: Name=NetDISP1_4
+Added Pin To Net: NetName=NetJ1_3 Pin=J1-3
+Added Pin To Net: NetName=NetJ1_3 Pin=R1-2
+Added Pin To Net: NetName=NetJ1_3 Pin=R2-1
+Added Net: Name=NetJ1_3
+Added Pin To Net: NetName=NetJ2_3 Pin=J2-3
+Added Pin To Net: NetName=NetJ2_3 Pin=R4-1
+Added Net: Name=NetJ2_3
+Added Pin To Net: NetName=NetJ3_1 Pin=J3-1
+Added Pin To Net: NetName=NetJ3_1 Pin=R5-2
+Added Net: Name=NetJ3_1
+Added Pin To Net: NetName=NetR3_1 Pin=R3-1
+Added Net: Name=NetR3_1
+Added Pin To Net: NetName=NetR5_1 Pin=R5-1
+Added Net: Name=NetR5_1
+Added Pin To Net: NetName=NetR6_2 Pin=R6-2
+Added Pin To Net: NetName=NetR6_2 Pin=R7-1
+Added Net: Name=NetR6_2
+Added Net: Name=NetU1_6
+Added Class: Name=KCT_HACK

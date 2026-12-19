@@ -1,0 +1,12 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : PCB Document [KCT_HACK.PcbDoc]
+   Generated File[KCT_HACK.TXT]
+   Generated File[KCT_HACK.LDP]
+   Generated File[KCT_HACK.DRR]
+
+
+Files Generated   : 3
+Documents Printed : 0
+
+Finished Output Generation At 14:30:27 On 17-12-2026

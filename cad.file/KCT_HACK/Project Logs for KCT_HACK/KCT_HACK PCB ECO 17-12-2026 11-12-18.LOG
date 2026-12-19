@@ -1,0 +1,27 @@
+Added Component: Designator=U1(glyph-c6)
+Add Component: Footprint Not Found gmod-relay_1ch
+Add Pin To Net: Unknown Pin: Pin DISP1-1
+Add Pin To Net: Unknown Pin: Pin DISP1-2
+Add Pin To Net: Unknown Pin: Pin DISP1-3
+Add Pin To Net: Unknown Pin: Pin DISP1-4
+Added Pin To Net: NetName=NetDISP1_3 Pin=U1-1
+Added Pin To Net: NetName=NetDISP1_4 Pin=U1-2
+Added Pin To Net: NetName=NetJ1_3 Pin=U1-3
+Added Pin To Net: NetName=NetU1_6 Pin=U1-6
+Added Pin To Net: NetName=NetR3_1 Pin=U1-8
+Added Pin To Net: NetName=NetR5_1 Pin=U1-9
+Added Pin To Net: NetName=NetJ2_3 Pin=U1-19
+Add Pin To Net: Unknown Pin: Pin U2-1
+Add Pin To Net: Unknown Pin: Pin U2-2
+Add Pin To Net: Unknown Pin: Pin U2-3
+Add Pin To Net: Unknown Pin: Pin U2-4
+Add Pin To Net: Unknown Pin: Pin U3-1
+Add Pin To Net: Unknown Pin: Pin U3-2
+Add Pin To Net: Unknown Pin: Pin U3-3
+Add Pin To Net: Unknown Pin: Pin U4-2
+Add Pin To Net: Unknown Pin: Pin U4-3
+Add Pin To Net: Unknown Pin: Pin U4-4
+Add Class Member: Failed to add class member : Component DISP1 OLED_0.96_SSD1306
+Added Member To Class: ClassName=KCT_HACK Member=Component U1 glyph-c5
+Add Class Member: Failed to add class member : Component U3 DRV5032 Hall sensor
+Add Class Member: Failed to add class member : Component U4 gmod-relay_1ch
